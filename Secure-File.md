@@ -1,2 +1,43 @@
 # Secure File
-## format description
+**_WIP-WIP-WIP-WIP-WIP-WIP-WIP-WIP-WIP-WIP-WIP-WIP-WIP_**  
+WORK IN PROGRESS - WORK IN PROGRESS - WORK IN PROGRESS  
+**_WIP-WIP-WIP-WIP-WIP-WIP-WIP-WIP-WIP-WIP-WIP-WIP-WIP_**  
+## Secure File workflow:
+For each user of the file we need to derivate 3 Keys:  
+1 File Access Key: Allow the user to decrypt the file.  
+2 User Key: Identify the user Itself, allow the access to the Group Key, and allow to write new content.  
+3 Group key: Key used to decrypt the saved entries.  
+
+## Format description
+
+>  |  Header  |
+>  
+>  | AAA Data |
+>
+>  |   Data   |
+
+### Header
+Ident-String
+Version
+Last Time Opened (Nanosecond timestamp or better)
+Full file Checksum (sha-512)
+Header Checksum (sha-512)
+AAA Data Offset
+AAA Data Checksum (sha-512)
+Allowed Multiuser
+
+
+### AAA Data
+User (1)
+User Key (1)
+Data Offset (1)
+Data Checksum (sha-512) (1)
+Group key (2) (1)
+
+### Data
+
+GroupName (2) (1)
+EntryName (3) (2) (1)
+Stored User (3) (2) (1)
+Stored Password (3) (2) (1)
+Entry Metadata (3) (2) (1)
