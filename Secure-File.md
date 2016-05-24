@@ -17,27 +17,32 @@ For each user of the file we need to derivate 3 Keys:
 >  |   Data   |
 
 ### Header
-Ident-String
-Version
-Last Time Opened (Nanosecond timestamp or better)
-Full file Checksum (sha-512)
-Header Checksum (sha-512)
-AAA Data Offset
-AAA Data Checksum (sha-512)
+Ident-String  
+Version  
+Last Time Opened (Nanosecond timestamp or better)  
+Full file Checksum (sha-512)  
+Header Checksum (sha-512)  
 Allowed Multiuser
-
+AAA Data Offset  
+AAA Data Checksum (sha-512)  
+  
+If the Multiuser is No, We can handle this in two ways:  
+1) AAA Data Offset = 0 / AAA Data Checksum = NULL (?)  
+2) Keep AAA Block, with a single Group Key  
+If we use 1 there is no chance to convert to multiuser any file
+If we use 2 we can go back and forward with the multiuser conversion.
 
 ### AAA Data
-User (1)
-User Key (1)
-Data Offset (1)
-Data Checksum (sha-512) (1)
-Group key (2) (1)
-
+User (1)  
+User Key (1)  
+Data Offset (1)  
+Data Checksum (sha-512) (1)  
+Group key (2) (1)  
+  
 ### Data
-
-GroupName (2) (1)
-EntryName (3) (2) (1)
-Stored User (3) (2) (1)
-Stored Password (3) (2) (1)
-Entry Metadata (3) (2) (1)
+GroupName (2) (1)  
+EntryName (3) (2) (1)  
+Stored User (3) (2) (1)  
+Stored Password (3) (2) (1)  
+Entry Metadata (3) (2) (1)  
+  
