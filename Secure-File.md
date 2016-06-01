@@ -8,6 +8,8 @@ For each user of the file we need to derivate 3 Keys:
 2 User Key: Identify the user Itself, allow the access to the Group Key, and allow to write new content.  
 3 Group key: Key used to decrypt the saved entries.  
 
+TODO: add the encryption sequence here to better understand the file structure
+
 ## Format description
 
 >  |  Header  |
